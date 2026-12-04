@@ -7,3 +7,11 @@ Create, complete and remove tasks while tracking progress.
 Install Node 24.18+ and run `npm install`, `npm run dev` or `npm run build` for a type-checked production bundle.
 
 The task list stays in browser storage.
+
+## Project structure
+
+`src/domain/tasks.ts` owns the model rules. The React screen lives in `src/ui` and the entry point mounts it. Browser integration lives in `src/infrastructure`.
+
+## Verification
+
+Run `npm test` and `npm run build` with Node 24 or newer.
