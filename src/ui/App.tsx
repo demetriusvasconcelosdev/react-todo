@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
-import * as domain from "../domain/tasks";
-import { useWorkspace } from "../application/useWorkspace";
+import { useWorkspace } from "./useWorkspace";
+import { browserStorage } from "../infrastructure/browserStorage";
 export function App() {
-  const { tasks, set, done } = useWorkspace();
+  const { tasks, add, toggle, remove, done } = useWorkspace(browserStorage);
   return (
     <>
       <header>
@@ -16,7 +15,7 @@ export function App() {
             new FormData(e.currentTarget).get("title"),
           ).trim();
           if (!text) return;
-          set([domain.newTask(crypto.randomUUID(), text), ...tasks]);
+          add(text);
           e.currentTarget.reset();
         }}
       >
@@ -39,13 +38,11 @@ export function App() {
             <input
               type="checkbox"
               checked={t.done}
-              onChange={() => set(domain.toggle(tasks, t.id))}
+              onChange={() => toggle(t.id)}
             />
             <span>{t.text}</span>
           </label>
-          <button onClick={() => set(tasks.filter((x) => x !== t))}>
-            Excluir
-          </button>
+          <button onClick={() => remove(t.id)}>Excluir</button>
         </article>
       ))}
     </>
