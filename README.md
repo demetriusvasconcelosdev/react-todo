@@ -15,3 +15,21 @@ The task list stays in browser storage.
 ## Verification
 
 Run `npm test` and `npm run build` with Node 24.18 or newer.
+
+<!-- fluxo -->
+## Fluxo da aplicação
+
+Crie a tarefa de revisar a documentação e marque a caixa de conclusão. Compare a quantidade criada com a concluída.
+
+**1. Lista inicial**
+
+![Lista inicial](docs/fluxo/1.png)
+
+**2. Tarefa criada**
+
+![Tarefa criada](docs/fluxo/2.png)
+
+**3. Uma de uma tarefa concluída**
+
+![Uma de uma tarefa concluída](docs/fluxo/3.png)
+<!-- /fluxo -->
